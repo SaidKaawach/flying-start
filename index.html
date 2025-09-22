@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Blueprint: Final Year Economics Student Expectations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .module-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .skill-list li {
+            position: relative;
+            padding-left: 24px;
+        }
+        .skill-list li::before {
+            content: "✓";
+            color: #4f46e5;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <!-- 3D Canvas for Hero Section -->
+    <canvas id="three-canvas" class="hidden md:block"></canvas>
+
+    <div class="container mx-auto p-4 md:p-8 lg:p-12">
+
+        <!-- Hero Section -->
+        <header class="text-center py-20 md:py-32 relative z-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-4 tracking-tight leading-tight">Strategic Blueprint: Final Year Expectations</h1>
+            <p class="text-lg md:text-xl text-gray-700 max-w-2xl mx-auto">A guide for 3rd Year Economics students at the University of Huddersfield</p>
+            <div class="mt-8 flex justify-center space-x-4">
+                <a href="#summary" class="bg-indigo-600 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-indigo-700 transition-colors duration-300 transform hover:scale-105">Get Started</a>
+                <a href="#skills" class="bg-white text-indigo-600 font-semibold py-3 px-6 rounded-full shadow-lg border-2 border-indigo-600 hover:bg-indigo-50 transition-colors duration-300 transform hover:scale-105">Explore Skills</a>
+            </div>
+        </header>
+
+        <!-- Executive Summary -->
+        <section id="summary" class="reveal-on-scroll bg-white rounded-xl shadow-xl p-6 md:p-10 mb-12 transform transition-all duration-500">
+            <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4">1. The Strategic Final Year</h2>
+            <p class="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">The final year is your project: a strategic maneuver to transform academic excellence into a meaningful career launch. Your degree is a blueprint for building skills highly valued by employers.</p>
+        </section>
+
+        <!-- Curriculum as Blueprint Visualization -->
+        <section id="curriculum" class="reveal-on-scroll bg-white rounded-xl shadow-xl p-6 md:p-10 mb-12">
+            <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-8 text-center">3. The Curriculum as Your Skill-Building Blueprint</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="module-container">
+                <!-- Module Cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Career Paths -->
+        <section id="careers" class="reveal-on-scroll bg-white rounded-xl shadow-xl p-6 md:p-10 mb-12">
+            <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-6 text-center">4. Your Career Path: A World of Possibilities</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 rounded-lg p-6 shadow-inner border border-gray-200">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-4">Directly Relevant Roles</h3>
+                    <p class="text-gray-700 mb-4">These careers use your core subject knowledge and quantitative skills directly.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Financial Services (e.g., Data Analyst, Financial Risk Analyst)</li>
+                        <li>Economic Analysis (e.g., Economist, Statistician)</li>
+                        <li>Accounting (e.g., Chartered Accountant)</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-6 shadow-inner border border-gray-200">
+                    <h3 class="text-xl font-bold text-teal-600 mb-4">Broader Application Roles</h3>
+                    <p class="text-gray-700 mb-4">These benefit from your analytical and problem-solving mindset.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Consulting & Management</li>
+                        <li>Public Sector & Policy (e.g., Civil Service Fast Streamer)</li>
+                        <li>Marketing & Communications (e.g., Financial PR)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Skills & Competencies -->
+        <section id="skills" class="reveal-on-scroll bg-white rounded-xl shadow-xl p-6 md:p-10 mb-12">
+            <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-6 text-center">5. Key Skills and Competencies</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl md:text-2xl font-semibold text-gray-900 mb-4">The Technical Toolkit (Hard Skills)</h3>
+                    <ul class="skill-list space-y-4">
+                        <li class="bg-gray-100 p-4 rounded-lg"><strong>Quantitative Analysis:</strong> Master statistical methods and mathematical models to analyze data.</li>
+                        <li class="bg-gray-100 p-4 rounded-lg"><strong>Statistical Software:</strong> Proficiency in Stata, R, Python, and SQL for data analysis.</li>
+                        <li class="bg-gray-100 p-4 rounded-lg"><strong>Data Mining & Forecasting:</strong> Use historical data to predict future trends.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl md:text-2xl font-semibold text-gray-900 mb-4">The Strategic Mindset (Soft Skills)</h3>
+                    <ul class="skill-list space-y-4">
+                        <li class="bg-gray-100 p-4 rounded-lg"><strong>Communication:</strong> Clearly articulate complex concepts to any audience.</li>
+                        <li class="bg-gray-100 p-4 rounded-lg"><strong>Logical Thinking:</strong> "Connect the dots" and solve complex problems.</li>
+                        <li class="bg-gray-100 p-4 rounded-lg"><strong>Commercial Awareness:</strong> Understand current events from an economic viewpoint.</li>
+                        <li class="bg-gray-100 p-4 rounded-lg"><strong>Teamwork & Leadership:</strong> Collaborate effectively in a professional setting.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section id="conclusion" class="reveal-on-scroll bg-white rounded-xl shadow-xl p-6 md:p-10">
+            <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4 text-center">8. Your Journey Starts Now</h2>
+            <p class="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto text-center">Success in your final year is not a matter of chance but of deliberate, proactive effort. Use your academic knowledge and the university's resources to build a strong professional launchpad. The journey from student to graduate is a project, and the time to start is now.</p>
+        </section>
+
+    </div>
+
+    <script>
+        // Data for the module visualization
+        const modules = [
+            { name: 'Econometrics', skills: ['Data Mining', 'Forecasting', 'Quantitative Analysis'] },
+            { name: 'Intermediate Macro/Micro', skills: ['Analytical Skills', 'Problem-Solving', 'Strategic Thinking'] },
+            { name: 'International Economics', skills: ['Trade Policy Analysis', 'Financial Markets'] },
+            { name: 'Applied Business Economics', skills: ['Data Integration', 'Business Problem Analysis'] },
+        ];
+
+        // Function to create module cards and append to container
+        function createModuleCards() {
+            const container = document.getElementById('module-container');
+            container.innerHTML = '';
+            modules.forEach(module => {
+                const card = document.createElement('div');
+                card.className = 'module-card bg-gray-50 rounded-lg p-6 shadow-md transition-all duration-300 transform hover:scale-105 hover:shadow-lg cursor-pointer';
+                card.innerHTML = `
+                    <h3 class="text-lg md:text-xl font-bold text-indigo-600 mb-2">${module.name}</h3>
+                    <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                        ${module.skills.map(skill => `<li>${skill}</li>`).join('')}
+                    </ul>
+                `;
+                card.addEventListener('click', () => {
+                    alert(`Details for ${module.name}:\n\nKey Skills: ${module.skills.join(', ')}\n\nThis module is crucial for roles in data analysis, finance, and government.`);
+                });
+                container.appendChild(card);
+            });
+        }
+        createModuleCards();
+
+        // Reveal on scroll animation logic
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 3D background animation
+        window.onload = function() {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('three-canvas'), antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            // Add shapes (simplified)
+            const geometry = new THREE.BoxGeometry(1, 1, 1);
+            const material = new THREE.MeshNormalMaterial();
+            const cube = new THREE.Mesh(geometry, material);
+            scene.add(cube);
+
+            camera.position.z = 5;
+
+            // Animation loop
+            function animate() {
+                requestAnimationFrame(animate);
+                cube.rotation.x += 0.01;
+                cube.rotation.y += 0.01;
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+    </script>
+</body>
+</html>
